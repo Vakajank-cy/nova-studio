@@ -30,18 +30,33 @@
       tracks: 'Pasirink pamoką. Mokytojas paaiškins ir duos mažą užduotį, kurią darysi redaktoriuje.',
       disconnect: 'Atjungti Gemini', disconnected: 'Gemini raktas pašalintas', menuExplain: 'Paaiškinti su Mokytoju', menuBugs: 'Rasti klaidas su Mokytoju',
       lessonOf: (n, m) => `${n} pamoka iš ${m}`
+    },
+    ru: {
+      title: 'Учитель', newChat: 'Новый чат', lang: 'Отвечает на', connectTitle: 'Твой учитель программирования',
+      connectText: 'Учитель объясняет код, находит ошибки и учит шаг за шагом. Он использует Google Gemini – бесплатно с твоим ключом.',
+      step1: 'Нажми <b>Получить ключ</b> и войди через Google.', step2: 'Нажми <b>Create API key</b> и скопируй его.', step3: 'Вставь его ниже и нажми <b>Подключить</b>.',
+      getKey: 'Получить ключ', connect: 'Подключить', checking: 'Проверяю…', keyNote: 'Ключ хранится в зашифрованном виде только на этом компьютере.',
+      explain: 'Объясни', bugs: 'Найди ошибки', error: 'Объясни ошибку', lessons: 'Уроки', placeholder: 'Спроси что угодно о коде… (Enter – отправить)',
+      hello: 'Привет! Я твой учитель программирования. Спрашивай что хочешь, выдели код и нажми <b>Объясни</b> или начни <b>Урок</b>.',
+      noFile: 'Сначала открой файл.', noError: 'В терминале пока ничего нет. Сначала запусти программу.', thinking: 'Думаю…',
+      insert: 'Вставить', copy: 'Копировать', copied: 'Скопировано', inserted: 'Вставлено в редактор',
+      check: 'Проверь мою работу', next: 'Следующий урок', passed: 'Урок пройден! 🎉', done: 'готово', back: 'Назад к чату',
+      tracks: 'Выбери урок. Учитель объяснит его и даст маленькое задание, которое ты сделаешь в редакторе.',
+      disconnect: 'Отключить Gemini', disconnected: 'Ключ Gemini удалён', menuExplain: 'Объяснить с Учителем', menuBugs: 'Найти ошибки с Учителем',
+      lessonOf: (n, m) => `Урок ${n} из ${m}`
     }
   };
   const TRACKS = [
-    { id: 'web', name: 'HTML & CSS', file: 'lesson.html', lt: ['Pirmas tinklalapis: žymės, antraštės ir pastraipos', 'Nuorodos ir paveikslėliai', 'Sąrašai ir lentelės', 'CSS: spalvos, šriftai ir dydžiai', 'Dėžutės modelis: margin, padding ir border', 'Flexbox: viskas vienoje eilėje', 'Paprastas kortelių išdėstymas', 'Kad tiktų telefonui (responsive)'], lessons: ['Your first web page: tags, headings and paragraphs', 'Links and images', 'Lists and tables', 'CSS: colours, fonts and sizes', 'The box model: margin, padding and border', 'Flexbox: putting things in a row', 'A simple card layout', 'Make it work on a phone (responsive)'] },
-    { id: 'js', name: 'JavaScript', file: 'lesson.js', lt: ['Kintamieji ir console.log', 'Skaičiai, tekstas ir matematika', 'if / else sprendimai', 'Ciklai: for ir while', 'Funkcijos', 'Masyvai', 'Objektai', 'Mygtuko paspaudimas: įvykiai ir DOM', 'Mažas darbų sąrašas'], lessons: ['Variables and console.log', 'Numbers, strings and maths', 'if / else decisions', 'Loops: for and while', 'Functions', 'Arrays', 'Objects', 'Clicking a button: events and the DOM', 'A tiny to-do list'] },
-    { id: 'py', name: 'Python', file: 'lesson.py', lt: ['print ir kintamieji', 'input ir skaičiai', 'if / elif / else', 'for ir while ciklai', 'Sąrašai', 'Funkcijos', 'Žodynai', 'Mažas spėjimo žaidimas'], lessons: ['print and variables', 'input and numbers', 'if / elif / else', 'for and while loops', 'Lists', 'Functions', 'Dictionaries', 'A small guessing game'] },
-    { id: 'dart', name: 'Dart & Flutter', file: 'lib/main.dart', lt: ['Dart pagrindai: kintamieji ir funkcijos', 'Klasės', 'Pirmas Flutter valdiklis', 'Eilutės, stulpeliai ir tarpai', 'Mygtukai ir setState', 'Elementų sąrašai'], lessons: ['Dart basics: variables and functions', 'Classes', 'Your first Flutter widget', 'Rows, columns and padding', 'Buttons and setState', 'Lists of items'] }
+    { id: 'web', name: 'HTML & CSS', file: 'lesson.html', lt: ['Pirmas tinklalapis: žymės, antraštės ir pastraipos', 'Nuorodos ir paveikslėliai', 'Sąrašai ir lentelės', 'CSS: spalvos, šriftai ir dydžiai', 'Dėžutės modelis: margin, padding ir border', 'Flexbox: viskas vienoje eilėje', 'Paprastas kortelių išdėstymas', 'Kad tiktų telefonui (responsive)'], ru: ['Первая веб-страница: теги, заголовки и абзацы', 'Ссылки и картинки', 'Списки и таблицы', 'CSS: цвета, шрифты и размеры', 'Блочная модель: margin, padding и border', 'Flexbox: всё в один ряд', 'Простая раскладка карточек', 'Чтобы подходило для телефона (responsive)'], lessons: ['Your first web page: tags, headings and paragraphs', 'Links and images', 'Lists and tables', 'CSS: colours, fonts and sizes', 'The box model: margin, padding and border', 'Flexbox: putting things in a row', 'A simple card layout', 'Make it work on a phone (responsive)'] },
+    { id: 'js', name: 'JavaScript', file: 'lesson.js', lt: ['Kintamieji ir console.log', 'Skaičiai, tekstas ir matematika', 'if / else sprendimai', 'Ciklai: for ir while', 'Funkcijos', 'Masyvai', 'Objektai', 'Mygtuko paspaudimas: įvykiai ir DOM', 'Mažas darbų sąrašas'], ru: ['Переменные и console.log', 'Числа, строки и математика', 'Решения if / else', 'Циклы: for и while', 'Функции', 'Массивы', 'Объекты', 'Нажатие кнопки: события и DOM', 'Маленький список дел'], lessons: ['Variables and console.log', 'Numbers, strings and maths', 'if / else decisions', 'Loops: for and while', 'Functions', 'Arrays', 'Objects', 'Clicking a button: events and the DOM', 'A tiny to-do list'] },
+    { id: 'py', name: 'Python', file: 'lesson.py', lt: ['print ir kintamieji', 'input ir skaičiai', 'if / elif / else', 'for ir while ciklai', 'Sąrašai', 'Funkcijos', 'Žodynai', 'Mažas spėjimo žaidimas'], ru: ['print и переменные', 'input и числа', 'if / elif / else', 'Циклы for и while', 'Списки', 'Функции', 'Словари', 'Маленькая игра-угадайка'], lessons: ['print and variables', 'input and numbers', 'if / elif / else', 'for and while loops', 'Lists', 'Functions', 'Dictionaries', 'A small guessing game'] },
+    { id: 'dart', name: 'Dart & Flutter', file: 'lib/main.dart', lt: ['Dart pagrindai: kintamieji ir funkcijos', 'Klasės', 'Pirmas Flutter valdiklis', 'Eilutės, stulpeliai ir tarpai', 'Mygtukai ir setState', 'Elementų sąrašai'], ru: ['Основы Dart: переменные и функции', 'Классы', 'Первый виджет Flutter', 'Строки, столбцы и отступы', 'Кнопки и setState', 'Списки элементов'], lessons: ['Dart basics: variables and functions', 'Classes', 'Your first Flutter widget', 'Rows, columns and padding', 'Buttons and setState', 'Lists of items'] }
   ];
 
   const st = () => (settings.tutor = settings.tutor || { lang: 'lt', done: [], chat: [] });
-  const t = (k) => T[st().lang === 'en' ? 'en' : 'lt'][k];
-  const lname = (tr, i) => (st().lang === 'en' ? tr.lessons[i] : (tr.lt && tr.lt[i]) || tr.lessons[i]);
+  const L = () => (['en', 'lt', 'ru'].includes(st().lang) ? st().lang : 'lt');
+  const t = (k) => T[L()][k];
+  const lname = (tr, i) => (L() === 'en' ? tr.lessons[i] : (tr[L()] && tr[L()][i]) || tr.lessons[i]);
   let hasKey = false, busy = false, lesson = null; // lesson = { track, i }
   const root = document.getElementById('view-tutor');
 
@@ -60,7 +75,7 @@
   function terminalText() { const o = document.getElementById('termOut'); return o ? o.textContent.slice(-4000).trim() : ''; }
 
   function system() {
-    const lang = st().lang === 'en' ? 'English' : 'Lithuanian';
+    const lang = { en: 'English', lt: 'Lithuanian', ru: 'Russian' }[L()];
     return `You are the friendly code tutor built into Nova Studio, an app-making IDE. The person is learning to program.
 Teach, don't just do the work: explain simply and step by step, with short sentences and small examples. Use everyday words and explain any technical word the first time you use it.
 Keep answers short (usually under 200 words) unless they ask for more. Use Markdown: short paragraphs, lists and fenced code blocks with the language name.
@@ -104,8 +119,8 @@ Always answer in ${lang}; keep code, keywords and error messages in their origin
     root.innerHTML = '';
     const head = el('div', 'side-head', `<span>${esc(t('title'))}</span>`);
     const acts = el('div', 'side-actions');
-    const langB = el('button', 'tu-lang', st().lang === 'en' ? 'EN' : 'LT'); langB.title = t('lang');
-    langB.onclick = () => { st().lang = st().lang === 'en' ? 'lt' : 'en'; saveSettings({ tutor: st() }); render(); };
+    const langB = el('button', 'tu-lang', L().toUpperCase()); langB.title = t('lang');
+    langB.onclick = () => { st().lang = { lt: 'en', en: 'ru', ru: 'lt' }[L()]; saveSettings({ tutor: st() }); render(); };
     const newB = el('button', 'icon sm', ic('plus')); newB.title = t('newChat'); newB.setAttribute('aria-label', t('newChat'));
     newB.onclick = () => { st().chat = []; lesson = null; saveSettings({ tutor: st() }); render(); };
     acts.append(langB, newB); head.appendChild(acts); root.appendChild(head);
