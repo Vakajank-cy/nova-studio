@@ -49,7 +49,8 @@ module.exports = function setupUpdater(opts) {
   const name = opts.name || app.getName();
   const current = opts.version || process.env.UPDATER_FAKE_VERSION || app.getVersion();
   const lt = () => String(opts.lang ? opts.lang() : app.getLocale()).toLowerCase().startsWith('lt');
-  const T = (l, e) => (lt() ? l : e);
+  const ru = () => /^(ru|uk|be)/.test(String(opts.lang ? opts.lang() : app.getLocale()).toLowerCase());
+  const T = (l, e, r) => (lt() ? l : ru() && r ? r : e);
   const stateFile = () => path.join(app.getPath('userData'), 'updater.json');
   const readState = () => { try { return JSON.parse(fs.readFileSync(stateFile(), 'utf8')); } catch { return {}; } };
   const writeState = (s) => { try { fs.writeFileSync(stateFile(), JSON.stringify({ ...readState(), ...s })); } catch {} };
@@ -158,7 +159,7 @@ module.exports = function setupUpdater(opts) {
       const latest = String(rel.tag_name || '').replace(/^v/, '');
       const newer = newerThan(latest, current);
       if (!newer) {
-        if (manual) await dialog.showMessageBox(win(), { type: 'info', title: name, message: T(`Turite naujausią versiją (${current}).`, `You have the newest version (${current}).`) });
+        if (manual) await dialog.showMessageBox(win(), { type: 'info', title: name, message: T(`Turite naujausią versiją (${current}).`, `You have the newest version (${current}).`, `У вас последняя версия (${current}).`) });
         return { newer: false, current, latest };
       }
       if (!manual && readState().skip === latest) return { newer: true, skipped: true, current, latest };
@@ -167,10 +168,10 @@ module.exports = function setupUpdater(opts) {
       const auto = pick.how !== 'page';
       const r = await dialog.showMessageBox(win(), {
         type: 'info', title: name, noLink: true, defaultId: 0, cancelId: 1,
-        message: T(`Yra nauja ${name} versija: ${latest}`, `${name} ${latest} is available`),
-        detail: T(`Dabar turite ${current}.`, `You have ${current}.`) + (notes ? '\n\n' + notes : '') +
-          (auto ? '\n\n' + T('Atnaujinimas atsisiųs ir įsidiegs pats, tada programa atsidarys iš naujo.', 'The update downloads and installs by itself, then the app opens again.') : ''),
-        buttons: [auto ? T('Atnaujinti dabar', 'Update now') : T('Atsisiųsti', 'Download'), T('Vėliau', 'Later'), T('Praleisti šią versiją', 'Skip this version')],
+        message: T(`Yra nauja ${name} versija: ${latest}`, `${name} ${latest} is available`, `Доступна новая версия ${name}: ${latest}`),
+        detail: T(`Dabar turite ${current}.`, `You have ${current}.`, `Сейчас у вас ${current}.`) + (notes ? '\n\n' + notes : '') +
+          (auto ? '\n\n' + T('Atnaujinimas atsisiųs ir įsidiegs pats, tada programa atsidarys iš naujo.', 'The update downloads and installs by itself, then the app opens again.', 'Обновление скачается и установится само, затем программа откроется снова.') : ''),
+        buttons: [auto ? T('Atnaujinti dabar', 'Update now', 'Обновить сейчас') : T('Atsisiųsti', 'Download', 'Скачать'), T('Vėliau', 'Later', 'Позже'), T('Praleisti šią versiją', 'Skip this version', 'Пропустить эту версию')],
       });
       if (r.response === 2) { writeState({ skip: latest }); return { newer: true, current, latest }; }
       if (r.response !== 0) return { newer: true, current, latest };
@@ -178,7 +179,7 @@ module.exports = function setupUpdater(opts) {
       await install(rel, pick);
       return { newer: true, current, latest, installing: true };
     } catch (e) {
-      if (manual) dialog.showMessageBox(win(), { type: 'warning', title: name, message: T('Nepavyko patikrinti atnaujinimų.', 'Could not check for updates.'), detail: String(e.message || e) });
+      if (manual) dialog.showMessageBox(win(), { type: 'warning', title: name, message: T('Nepavyko patikrinti atnaujinimų.', 'Could not check for updates.', 'Не удалось проверить обновления.'), detail: String(e.message || e) });
       return { error: String(e.message || e) };
     } finally { busy = false; }
   }
