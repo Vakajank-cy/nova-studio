@@ -28,7 +28,7 @@
     src = String(src || '').trim();
     if (!src) return '';
     if (/^https?:\/\//i.test(src)) return src;
-    if (/^[\w./ -]+$/.test(src) && !src.includes('..')) return forCanvas ? 'http://127.0.0.1:' + port + '/' + src.split('/').map(encodeURIComponent).join('/') : src;
+    if (/^[\w./ -]+$/.test(src) && !src.includes('..')) return forCanvas ? (api.preview.src ? api.preview.src(src) : 'http://127.0.0.1:' + port + '/' + src.split('/').map(encodeURIComponent).join('/')) : src;
     return '';
   };
 

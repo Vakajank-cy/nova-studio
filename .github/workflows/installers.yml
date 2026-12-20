@@ -13,7 +13,7 @@ permissions:
 
 env:
   ELECTRON: '33.4.11'
-  IGNORE: '^/(out|outx|dist|packaging|assets/rcedit-x64\.exe|assets/icon\.icns|README\.md|\.gitignore|LICENSE|\.github)'
+  IGNORE: '^/(out|outx|dist|web|packaging|assets/rcedit-x64\.exe|assets/icon\.icns|README\.md|\.gitignore|LICENSE|\.github)'
 
 jobs:
   windows:

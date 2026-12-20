@@ -1,10 +1,11 @@
 # Nova Studio
 
-**Build apps for iPhone, Android, Windows, Linux, Mac and the web. Runs on Windows, Mac and Linux.**
+**Build apps for iPhone, Android, Windows, Linux, Mac and the web. Runs on Windows, Mac, Linux (also ARM), in the browser, and on Android and iPhone/iPad.**
 
 Nova Studio is a glassy, friendly app studio. Write code or build screens by dragging blocks, see the result live on a phone preview, and turn it into a real app with one click.
 
-**[⬇ Download Nova Studio](https://github.com/Vakajank-cy/nova-studio/releases/latest)** for Windows, Mac or Linux
+**[⬇ Download Nova Studio](https://github.com/Vakajank-cy/nova-studio/releases/latest)** for Windows, Mac, Linux (x64 and ARM), Android (.apk) or iPhone/iPad (.ipa)  
+**[▶ Open Nova Studio in the browser](https://vakajank-cy.github.io/nova-studio/)** – nothing to install
 
 ## Features
 
@@ -91,6 +92,11 @@ The Mac `.dmg` and Linux `.AppImage` / `.deb` are built automatically on GitHub'
 Made by **Vakaris Jonas Jankauskas**.
 
 ## Changes
+
+### 1.3.0
+- **Nova Studio in the browser** and as an app for **Android and iPhone/iPad**: write web apps with the live preview, the visual designer and the Code Tutor. Projects are kept in the browser; you can import a folder and download your site as a .zip. On a phone, the bar at the bottom switches between files, code and preview. The terminal, Git, local builds and the emulator need the computer app.
+- **Linux ARM** (Raspberry Pi, ARM laptops): AppImage and .deb.
+- The Code Tutor speaks Russian too.
 
 ### 1.2.3
 - Android emulator: if the emulator crashes in the graphics driver (this happens with some Intel graphics), Nova starts it again with software graphics and remembers that for next time.

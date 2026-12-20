@@ -1,0 +1,99 @@
+# Nova Studio in the browser (GitHub Pages), as an app for Android and iPhone/iPad, and for Linux on ARM.
+# Runs when the version in package.json goes up (with the other installers), or by hand.
+name: Web, phones and Linux ARM
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths: ['package.json', 'web/**', '.github/workflows/web-and-phones.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.v.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci --ignore-scripts
+      - id: v
+        run: echo "tag=v$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Build the web version
+        run: node scripts/build-web.js
+      - uses: actions/upload-artifact@v4
+        with: { name: web, path: dist/web }
+      - name: Publish to GitHub Pages (gh-pages branch)
+        run: |
+          cd dist/web
+          git init -q -b gh-pages
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -A && git commit -qm "Nova Studio for the web ${{ steps.v.outputs.tag }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+
+  phones:
+    needs: web
+    uses: Vakajank-cy/nova-setup/.github/workflows/web-app.yml@main
+    permissions:
+      contents: write
+    with:
+      tag: ${{ needs.web.outputs.tag }}
+      name: "Nova Studio"
+      id: com.vakaris.novastudio
+      file: Nova-Studio
+      icon: assets/icon.png
+      background: "#0e1020"
+      accent: "#7c5cff"
+      description: "Nova Studio: write web apps with live preview, a visual designer and a code tutor."
+      description-lt: "Nova Studio: kurk tinklalapius ir programas su gyva peržiūra, vizualiu dizaineriu ir mokytoju."
+      desktop: false
+
+  linux-arm:
+    runs-on: ubuntu-22.04-arm
+    env:
+      ELECTRON: '33.4.11'
+      IGNORE: '^/(out|outx|dist|web|packaging|assets/rcedit-x64\.exe|assets/icon\.icns|README\.md|\.gitignore|LICENSE|\.github)'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - name: Build AppImage and .deb for ARM (Raspberry Pi, ARM laptops)
+        run: |
+          V=$(node -p "require('./package.json').version"); echo "V=$V" >> $GITHUB_ENV
+          npx @electron/packager . nova-studio --platform=linux --arch=arm64 --electron-version=$ELECTRON --out=outx --overwrite --asar \
+            --icon=assets/icon.png --executable-name=nova-studio --ignore="$IGNORE" --app-version=$V
+          L=outx/nova-studio-linux-arm64
+          D=outx/Nova_Studio.AppDir; mkdir -p $D/usr/lib
+          cp -R $L $D/usr/lib/nova-studio
+          cp packaging/AppRun $D/AppRun; chmod +x $D/AppRun
+          sed 's#^Exec=.*#Exec=nova-studio %U#' packaging/nova-studio.desktop > $D/nova-studio.desktop
+          cp assets/icon.png $D/nova-studio.png; cp assets/icon.png $D/.DirIcon
+          wget -q https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-aarch64.AppImage -O appimagetool
+          chmod +x appimagetool
+          APPIMAGE_EXTRACT_AND_RUN=1 ARCH=aarch64 ./appimagetool $D "Nova-Studio-$V-arm64.AppImage"
+          chmod +x "Nova-Studio-$V-arm64.AppImage"
+          B=outx/deb; mkdir -p $B/DEBIAN $B/opt/nova-studio $B/usr/bin $B/usr/share/applications $B/usr/share/icons/hicolor/512x512/apps
+          cp -R $L/. $B/opt/nova-studio/
+          ln -s /opt/nova-studio/nova-studio $B/usr/bin/nova-studio
+          cp packaging/nova-studio.desktop $B/usr/share/applications/
+          cp assets/icon.png $B/usr/share/icons/hicolor/512x512/apps/nova-studio.png
+          sed -e "s/@VERSION@/$V/" -e "s/@SIZE@/$(du -sk $B/opt | cut -f1)/" -e "s/^Architecture: amd64/Architecture: arm64/" packaging/deb-control > $B/DEBIAN/control
+          cp packaging/deb-postinst $B/DEBIAN/postinst; chmod 755 $B/DEBIAN/postinst
+          dpkg-deb --build --root-owner-group $B "nova-studio_${V}_arm64.deb"
+      - name: Check that it opens
+        run: |
+          sudo apt-get install -y xvfb >/dev/null
+          APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a ./Nova-Studio-$V-arm64.AppImage &
+          sleep 20
+          pgrep -f nova-studio >/dev/null && echo "Nova Studio is running" || (echo "Nova Studio did not start"; exit 1)
+          pkill -f nova-studio || true
+      - name: Add to the release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view "v$V" >/dev/null 2>&1 || gh release create "v$V" --title "Nova Studio $V" --notes "Nova Studio $V"
+          gh release upload "v$V" "Nova-Studio-$V-arm64.AppImage" "nova-studio_${V}_arm64.deb" --clobber

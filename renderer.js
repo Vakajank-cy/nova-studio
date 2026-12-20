@@ -52,6 +52,8 @@ function baseName(p) { return p.split(/[\\/]/).pop(); }
 function dirName(p) { return p.replace(/[\\/][^\\/]*$/, ''); }
 function ext(p) { const b = baseName(p); return b.includes('.') ? b.split('.').pop().toLowerCase() : ''; }
 function langFor(p) { return LANGS[ext(p)] || 'plaintext'; }
+// where the preview shows a project file: the local preview server, or (web version) a blob built from the stored files
+function pvUrl(port, rel, q = '') { return api.preview.src ? api.preview.src(rel) : 'http://127.0.0.1:' + port + '/' + rel.split('/').map(encodeURIComponent).join('/') + q; }
 function relPath(p) { return project ? p.slice(project.dir.length).replace(/^[\\/]+/, '').replace(/\\/g, '/') : p; }
 function fromRel(r) { return join(project.dir, r.split('/').join(sep())); }
 function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
@@ -356,7 +358,7 @@ async function openFile(p, background) {
     const port = await api.preview.root(project.dir);
     const img = $('#imageImg');
     img.onload = () => ($('#imageInfo').textContent = baseName(p) + ' · ' + img.naturalWidth + '×' + img.naturalHeight + ' px');
-    img.src = 'http://127.0.0.1:' + port + '/' + relPath(p).split('/').map(encodeURIComponent).join('/') + '?t=' + Date.now();
+    img.src = pvUrl(port, relPath(p), '?t=' + Date.now());
   } else if (e.kind === 'design') {
     Designer.show(p);
   }
@@ -560,7 +562,7 @@ async function refreshPreview() {
   const file = previewFile();
   if (file && settings.showPreview) {
     const port = await api.preview.root(project.dir);
-    f.src = 'http://127.0.0.1:' + port + '/' + file.split('/').map(encodeURIComponent).join('/') + '?nova=1&t=' + Date.now();
+    f.src = pvUrl(port, file, '?nova=1&t=' + Date.now());
     f.style.display = 'block'; empty.style.display = 'none';
   } else if (!file) { f.removeAttribute('src'); f.style.display = 'none'; empty.style.display = 'flex'; }
   layoutDevice();
@@ -1465,7 +1467,7 @@ async function showIcon(rel) {
   const b = $('#appIconBtn'), img = $('#appIconImg');
   if (!rel) { b.classList.remove('has'); img.removeAttribute('src'); return; }
   const port = await api.preview.root(project.dir);
-  img.src = 'http://127.0.0.1:' + port + '/' + rel.split('/').map(encodeURIComponent).join('/') + '?t=' + Date.now();
+  img.src = pvUrl(port, rel, '?t=' + Date.now());
   b.classList.add('has');
 }
 async function openAppSettings() {
@@ -1683,7 +1685,12 @@ function editorOptions() {
 // ---------------- start
 (async () => {
   settings = await api.settings.get();
-  target = { darwin: 'mac', linux: 'linux' }[settings.platform] || 'exe'; // start on the computer's own system
+  target = { darwin: 'mac', linux: 'linux', web: 'web' }[settings.platform] || 'exe'; // start on the computer's own system
+  if (api.isWeb) document.body.classList.add('web');
+  if (api.isWeb) { // the web version builds websites; the other systems need the computer app
+    TARGETS.splice(0, TARGETS.length, ...TARGETS.filter((t) => t.id === 'web'));
+    TEMPLATES.splice(0, TEMPLATES.length, ...TEMPLATES.filter((t) => !['androidos', 'flutter'].includes(t.id)));
+  }
   hydrateIcons();
   applySettings();
   renderTargets(); renderDevices(); renderCreate(); renderRecent(); renderTabs(); updateWelcome();

@@ -1,0 +1,26 @@
+/* Nova Studio in the browser and on phones/tablets */
+body.web .winbtns, body.web [data-view="git"], body.web #toolCard, body.web #sbCloud { display: none !important; }
+body.web #titlebar { -webkit-app-region: no-drag; padding-top: env(safe-area-inset-top); }
+html, body { overscroll-behavior: none; }
+@media (max-width: 760px) {
+  body.web #activity { width: 44px; }
+  body.web .cmdbar { width: 34px; padding: 0 9px; }
+  body.web .cmdbar span, body.web .cmdbar kbd, body.web .brand span { display: none; }
+}
+
+/* phones and small tablets: one panel at a time, switched with the bar at the bottom */
+#mobileBar { display: none; }
+@media (max-width: 760px) {
+  body.web #mobileBar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; gap: 6px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: rgba(14,16,32,.92); backdrop-filter: blur(14px); border-top: 1px solid #ffffff1a; }
+  body.web #mobileBar button { flex: 1; padding: 9px 4px; border-radius: 10px; border: 1px solid #ffffff1a; background: #ffffff0d; color: #e8eaf6; font: 600 13px system-ui, sans-serif; }
+  body.web #mobileBar button.on { background: var(--accent, #8EA8FF); color: #0e1020; }
+  body.web #body { padding-bottom: calc(52px + env(safe-area-inset-bottom)); }
+  body.web .resizer { display: none !important; }
+  body.web #sidebar, body.web #center, body.web #preview { display: none !important; }
+  body.web[data-pane="files"] #sidebar { display: flex !important; flex: 1; width: auto !important; max-width: none !important; }
+  body.web[data-pane="code"] #center { display: flex !important; }
+  body.web[data-pane="preview"] #preview { display: flex !important; flex: 1; width: auto !important; min-width: 0; }
+  body.web #targets, body.web #statusbar { display: none; }
+  body.web .welcome-grid { grid-template-columns: 1fr 1fr; }
+  body.web .settings-grid { grid-template-columns: 1fr; }
+}
