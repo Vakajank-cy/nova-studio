@@ -93,6 +93,10 @@ Made by **Vakaris Jonas Jankauskas**.
 
 ## Changes
 
+### 1.4.0
+- **Lithuanian and Russian**: the whole app can now be in English, Lithuanian or Russian (Settings → Language of Nova Studio; Auto follows the computer).
+- **Web version = websites only**: in the browser and the phone apps you make websites with HTML, CSS and JavaScript. To build apps (iPhone, Android, Windows, Mac, Linux), download Nova Studio for your computer – the Build button takes you there.
+
 ### 1.3.0
 - **Nova Studio in the browser** and as an app for **Android and iPhone/iPad**: write web apps with the live preview, the visual designer and the Code Tutor. Projects are kept in the browser; you can import a folder and download your site as a .zip. On a phone, the bar at the bottom switches between files, code and preview. The terminal, Git, local builds and the emulator need the computer app.
 - **Linux ARM** (Raspberry Pi, ARM laptops): AppImage and .deb.

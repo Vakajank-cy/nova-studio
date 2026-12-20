@@ -1,5 +1,5 @@
 /* Nova Studio in the browser and on phones/tablets */
-body.web .winbtns, body.web [data-view="git"], body.web #toolCard, body.web #sbCloud { display: none !important; }
+body.web .winbtns, body.web [data-view="git"], body.web #toolCard, body.web #sbCloud, body.web #appSetBtn { display: none !important; }
 body.web #titlebar { -webkit-app-region: no-drag; padding-top: env(safe-area-inset-top); }
 html, body { overscroll-behavior: none; }
 @media (max-width: 760px) {

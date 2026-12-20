@@ -72,6 +72,11 @@ function hydrateIcons(root = document) {
 }
 
 // ---------------- toasts
+// web version: apps are built with the computer app
+function askDownloadApp() {
+  toast('In the browser you can make websites with HTML, CSS and JavaScript. To build apps for iPhone, Android, Windows, Mac and Linux, download Nova Studio for your computer.', 'info',
+    { label: 'Download the app', run: () => api.openExternal(api.desktopUrl) }, 12000);
+}
 function toast(msg, kind = 'info', action, ms = 4500) {
   const t = el('div', 'toast ' + kind);
   t.innerHTML = ic(kind === 'ok' ? 'check' : kind === 'err' ? 'alert' : 'info');
@@ -153,7 +158,7 @@ function renderTargets() {
     box.appendChild(b);
   });
   const t = TARGETS.find((x) => x.id === target);
-  $('#buildLabel').textContent = project && project.kind === 'aosp' ? 'Build Android OS' : 'Build ' + t.out;
+  $('#buildLabel').textContent = api.isWeb ? 'Download the app' : project && project.kind === 'aosp' ? 'Build Android OS' : 'Build ' + t.out;
   $('#sbTarget').textContent = 'Target: ' + t.label;
 }
 
@@ -790,6 +795,7 @@ async function doRun() {
   toast('This project has nothing to run yet. Add an index.html or use the terminal.', 'info');
 }
 async function doBuild() {
+  if (api.isWeb) return askDownloadApp();
   if (needProject()) return;
   await saveAll(true);
   if (window.Designer) await Designer.flush();
@@ -1260,6 +1266,7 @@ function openSettings() {
   $('#setGlassFx').checked = settings.glassFx !== false;
   $('#setGlass').value = settings.glass;
   $('#setZoom').value = settings.zoom || 1;
+  if ($('#setUiLang')) $('#setUiLang').value = settings.uiLang || 'auto';
   $('#setFont').value = settings.fontSize;
   $('#setWinBtns').value = settings.windowButtons;
   $('#setUpdates').checked = settings.updateCheck !== false;
@@ -1295,6 +1302,7 @@ $('#setGlassFx').onchange = (e) => saveSettings({ glassFx: e.target.checked });
 })();
 $('#setGlass').oninput = (e) => saveSettings({ glass: Number(e.target.value) });
 $('#setZoom').onchange = (e) => saveSettings({ zoom: Number(e.target.value) });
+$('#setUiLang').onchange = (e) => { saveSettings({ uiLang: e.target.value }); if (window.NovaI18n) NovaI18n.set(e.target.value); };
 $('#setFont').oninput = (e) => saveSettings({ fontSize: Number(e.target.value) });
 $('#setWinBtns').onchange = (e) => saveSettings({ windowButtons: e.target.value });
 $('#setUpdates').onchange = (e) => saveSettings({ updateCheck: e.target.checked });
@@ -1685,11 +1693,16 @@ function editorOptions() {
 // ---------------- start
 (async () => {
   settings = await api.settings.get();
+  if (window.NovaI18n) NovaI18n.set(settings.uiLang || 'auto');
   target = { darwin: 'mac', linux: 'linux', web: 'web' }[settings.platform] || 'exe'; // start on the computer's own system
   if (api.isWeb) document.body.classList.add('web');
   if (api.isWeb) { // the web version builds websites; the other systems need the computer app
     TARGETS.splice(0, TARGETS.length, ...TARGETS.filter((t) => t.id === 'web'));
-    TEMPLATES.splice(0, TEMPLATES.length, ...TEMPLATES.filter((t) => !['androidos', 'flutter'].includes(t.id)));
+    TEMPLATES.splice(0, TEMPLATES.length, ...TEMPLATES.filter((t) => ['web', 'landing', 'game', 'empty'].includes(t.id)));
+    const w = TEMPLATES.find((t) => t.id === 'web'); if (w) w.desc = 'A website with HTML, CSS and JavaScript.';
+    $('#welcome p.muted').textContent = 'Make websites with HTML, CSS and JavaScript.';
+    $('#prevEmpty span').textContent = 'Open an .html file to see it here.';
+    $('#buildLabel').textContent = 'Download the app'; $('#buildBtn').title = 'Download Nova Studio to build apps';
   }
   hydrateIcons();
   applySettings();

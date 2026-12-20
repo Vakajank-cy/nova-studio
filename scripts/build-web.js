@@ -12,7 +12,7 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 const copy = (from, to = from) => fs.cpSync(path.join(root, from), path.join(out, to), { recursive: true });
 
-for (const f of ['renderer.js', 'git-view.js', 'tutor.js', 'designer.js', 'icons.js', 'style.css', 'vendor']) copy(f);
+for (const f of ['i18n.js', 'renderer.js', 'git-view.js', 'tutor.js', 'designer.js', 'icons.js', 'style.css', 'vendor']) copy(f);
 copy('assets/icon.png', 'icon.png');
 copy('node_modules/monaco-editor/min/vs', 'node_modules/monaco-editor/min/vs');
 

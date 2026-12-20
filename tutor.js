@@ -53,7 +53,7 @@
     { id: 'dart', name: 'Dart & Flutter', file: 'lib/main.dart', lt: ['Dart pagrindai: kintamieji ir funkcijos', 'Klasės', 'Pirmas Flutter valdiklis', 'Eilutės, stulpeliai ir tarpai', 'Mygtukai ir setState', 'Elementų sąrašai'], ru: ['Основы Dart: переменные и функции', 'Классы', 'Первый виджет Flutter', 'Строки, столбцы и отступы', 'Кнопки и setState', 'Списки элементов'], lessons: ['Dart basics: variables and functions', 'Classes', 'Your first Flutter widget', 'Rows, columns and padding', 'Buttons and setState', 'Lists of items'] }
   ];
 
-  const st = () => (settings.tutor = settings.tutor || { lang: 'lt', done: [], chat: [] });
+  const st = () => (settings.tutor = settings.tutor || { lang: (window.NovaI18n && NovaI18n.lang()) || 'lt', done: [], chat: [] });
   const L = () => (['en', 'lt', 'ru'].includes(st().lang) ? st().lang : 'lt');
   const t = (k) => T[L()][k];
   const lname = (tr, i) => (L() === 'en' ? tr.lessons[i] : (tr[L()] && tr[L()][i]) || tr.lessons[i]);
