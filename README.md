@@ -93,6 +93,9 @@ Made by **Vakaris Jonas Jankauskas**.
 
 ## Changes
 
+### 1.4.1
+- New logo.
+
 ### 1.4.0
 - **Lithuanian and Russian**: the whole app can now be in English, Lithuanian or Russian (Settings → Language of Nova Studio; Auto follows the computer).
 - **Web version = websites only**: in the browser and the phone apps you make websites with HTML, CSS and JavaScript. To build apps (iPhone, Android, Windows, Mac, Linux), download Nova Studio for your computer – the Build button takes you there.

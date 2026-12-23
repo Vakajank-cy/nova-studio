@@ -186,7 +186,8 @@ body.split #editor { right: calc((1 - var(--split)) * 100%); }
 #dropSide { position: absolute; top: 8px; bottom: 8px; right: 8px; width: calc(50% - 12px); border: 2px dashed var(--accent); border-radius: 12px; background: color-mix(in srgb, var(--accent) 12%, transparent); display: flex; align-items: center; justify-content: center; color: var(--text); font-weight: 600; z-index: 6; pointer-events: none; }
 #dropSide.near { background: color-mix(in srgb, var(--accent) 24%, transparent); }
 #welcome { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 8px; padding: 30px; overflow: auto; animation: fadeIn .3s var(--ease); }
-.hero-logo svg { width: 54px; height: 54px; filter: drop-shadow(0 6px 24px var(--accent)); animation: spin 18s linear infinite; }
+.hero-logo img { width: 72px; height: 72px; filter: drop-shadow(0 6px 24px rgba(80, 90, 255, .35)); }
+.brand img { width: 22px; height: 22px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 #welcome h1 { margin: 8px 0 0; font-size: 30px; letter-spacing: -0.03em; }
 #welcome > p { margin: 0 0 14px; }
